@@ -1,8 +1,8 @@
-name: 'languageacts_openstack'
+name: "languageacts_openstack"
 
 services:
   nginx-proxy:
-    image: nginxproxy/nginx-proxy:1.10
+    image: nginxproxy/nginx-proxy:1.11.7
     restart: unless-stopped
     ports:
       - "80:80"
@@ -38,7 +38,11 @@ services:
       - "5432"
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD-SHELL", "sh -c 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}'" ]
+      test:
+        [
+          "CMD-SHELL",
+          "sh -c 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}'",
+        ]
       timeout: 10s
       interval: 5s
       retries: 10
@@ -77,5 +81,3 @@ services:
       VIRTUAL_PATH: "/"
       VIRTUAL_PROTO: http
       VIRTUAL_PORT: 8000
-
-
